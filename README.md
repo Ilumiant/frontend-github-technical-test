@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitHub Technical Test — Frontend (Next.js)
 
-## Getting Started
+Next.js (App Router) interface that displays a GitHub profile. On every load it
+fetches the data from the NestJS backend endpoint
+(`GET /user/:username`) and renders a profile card.
 
-First, run the development server:
+## Run locally
+
+The frontend calls the backend, so start the backend first
+(see its README), then:
 
 ```bash
+npm install
+cp .env.example .env   # optional, defaults already point to localhost:4000
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable          | Required | Default                  | Description                                  |
+| ----------------- | -------- | ------------------------ | -------------------------------------------- |
+| `API_URL`         | no       | `http://localhost:4000`  | Base URL of the NestJS backend               |
+| `GITHUB_USERNAME` | no       | `Ilumiant`               | GitHub username shown by default             |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Both are read on the server (Server Component), so they must be set in the
+hosting platform's environment variables (not prefixed with `NEXT_PUBLIC_`).
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js is a first-class framework on Vercel — no configuration needed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this folder to a public GitHub repository.
+2. Import the repo into [Vercel](https://vercel.com/new).
+3. Set the environment variables:
+   - `API_URL` → your deployed backend URL (e.g. `https://backend.vercel.app`)
+   - `GITHUB_USERNAME` → `Ilumiant`
+4. Deploy.
+
+## Scripts
+
+```bash
+npm run dev     # development server
+npm run build   # production build
+npm run start   # run the production build
+npm run lint    # eslint
+```
